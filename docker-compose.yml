@@ -3,8 +3,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: hello-world
-    container_name: hello-world
-    port:
-      - "3000 : 3000"
+    image: hello-worls
+    container_name: hello-worls
+    ports:
+      - "3000:3000"
     restart: unless-stopped
