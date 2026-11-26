@@ -4,8 +4,8 @@ WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 
-copy . .
+COPY . .
 RUN pnpm build
 
 EXPOSE 3000
-CMD["pnpm", "start"]
+CMD ["pnpm", "start"]

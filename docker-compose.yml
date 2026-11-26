@@ -6,5 +6,5 @@ services:
     image: hello-world
     container_name: hello-world
     port:
-      - 3000 : 3000
+      - "3000 : 3000"
     restart: unless-stopped
