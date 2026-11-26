@@ -1,10 +1,11 @@
-FROM node:22-alpine AS deps
+FROM node:22-alpine
 RUN corepack enable
-WORKDIR ./
-COPY package.json pnpm-lock.yaml ./
+WORKDIR /app
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 
+copy . .
 RUN pnpm build
 
 EXPOSE 3000
-CMD["node", "server.js"]
+CMD["pnpm", "start"]
