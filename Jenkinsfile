@@ -33,3 +33,21 @@ pipeline {
         failure { echo 'Pipeline failed. Check the stage that turned red.' }
     }
 }
+ stage('SonarQube Analysis') {
+            environment {
+                SCANNER_HOME = tool 'SonarScanner'
+            }
+            steps {
+                withSonarQubeEnv('SonarQube') {
+                    sh '"$SCANNER_HOME/bin/sonar-scanner" -Dsonar.projectVersion="$APP_VERSION"'
+                }
+            }
+        }
+
+        stage('Quality Gate') {
+            steps {
+                timeout(time: 5, unit: 'MINUTES') {
+                    waitForQualityGate abortPipeline: true
+                }
+            }
+        }
