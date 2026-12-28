@@ -26,14 +26,8 @@ pipeline {
                 sh '$PNPM test'
             }
         }
-    }
 
-    post {
-        success { echo 'Pipeline passed.' }
-        failure { echo 'Pipeline failed. Check the stage that turned red.' }
-    }
-}
- stage('SonarQube Analysis') {
+        stage('SonarQube Analysis') {
             environment {
                 SCANNER_HOME = tool 'SonarScanner'
             }
@@ -51,3 +45,10 @@ pipeline {
                 }
             }
         }
+    }
+
+    post {
+        success { echo 'Pipeline passed.' }
+        failure { echo 'Pipeline failed. Check the stage that turned red.' }
+    }
+}
