@@ -45,6 +45,23 @@ pipeline {
                 }
             }
         }
+        stage('Build & Push Image') {
+            steps {
+                withCredentials([usernamePassword(credentialsId: 'dockerhub-creds',
+                        usernameVariable: 'DH_USER', passwordVariable: 'DH_TOKEN')]) {
+                    sh '''
+                        IMAGE="$DH_USER/hello-worls"
+                        echo "$DH_TOKEN" | docker login -u "$DH_USER" --password-stdin
+                        docker build -t "$IMAGE:$APP_VERSION" -t "$IMAGE:latest" .
+                        docker push "$IMAGE:$APP_VERSION"
+                        docker push "$IMAGE:latest"
+                    '''
+                }
+            }
+            post {
+                always { sh 'docker logout' }
+            }
+        }
     }
 
     post {
